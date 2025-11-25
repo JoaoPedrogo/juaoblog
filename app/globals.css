@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Deep Space Dark Theme */
+  --background: #030712; /* Gray 950 */
+  --foreground: #f9fafb; /* Gray 50 */
+  
+  --card: rgba(17, 24, 39, 0.7); /* Gray 900 with opacity */
+  --card-foreground: #f9fafb;
+  
+  --popover: #030712;
+  --popover-foreground: #f9fafb;
+  
+  --primary: #8b5cf6; /* Violet 500 */
+  --primary-foreground: #ffffff;
+  
+  --secondary: #1f2937; /* Gray 800 */
+  --secondary-foreground: #f9fafb;
+  
+  --muted: #374151; /* Gray 700 */
+  --muted-foreground: #9ca3af; /* Gray 400 */
+  
+  --accent: #6d28d9; /* Violet 700 */
+  --accent-foreground: #ffffff;
+  
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  
+  --border: #1f2937;
+  --input: #1f2937;
+  --ring: #8b5cf6;
+  
+  --radius: 1rem; /* More rounded corners */
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.15), transparent 40%),
+      radial-gradient(circle at 0% 50%, rgba(59, 130, 246, 0.1), transparent 40%),
+      radial-gradient(circle at 100% 50%, rgba(236, 72, 153, 0.1), transparent 40%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-white/10 shadow-xl;
+  }
+  .glass-hover {
+    @apply hover:bg-card/80 hover:border-primary/50 transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-1;
+  }
+}
